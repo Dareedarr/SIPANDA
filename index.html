@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIPANDA – Wireframe UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1B2E4B;
+    --navy-dark: #111E30;
+    --blue: #2563EB;
+    --blue-light: #EFF6FF;
+    --blue-mid: #BFDBFE;
+    --teal: #0D9488;
+    --teal-light: #F0FDFA;
+    --amber: #D97706;
+    --amber-light: #FFFBEB;
+    --red: #DC2626;
+    --red-light: #FEF2F2;
+    --green: #16A34A;
+    --green-light: #F0FDF4;
+    --gray-50: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-300: #CBD5E1;
+    --gray-400: #94A3B8;
+    --gray-500: #64748B;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1E293B;
+    --text: #1E293B;
+    --text-soft: #475569;
+    --text-hint: #94A3B8;
+    --border: #E2E8F0;
+    --surface: #FFFFFF;
+    --bg: #F1F5F9;
+    --sidebar-w: 220px;
+    --topbar-h: 56px;
+    --font: 'Plus Jakarta Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --radius-lg: 14px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  body { font-family: var(--font); background: #E8EDF2; color: var(--text); }
+
+  /* ─── WRAPPER TIAP HALAMAN ─── */
+  .page-wrap {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: transparent;
+  }
+  .page-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #64748B;
+    margin-bottom: 10px;
+    padding-left: 4px;
+  }
+  .screen {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 48px;
+  }
+
+  /* ─── TOPBAR ─── */
+  .topbar {
+    height: var(--topbar-h);
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 12px;
+  }
+  .topbar-logo {
+    width: 32px; height: 32px;
+    background: var(--blue);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .topbar-title { color: #fff; font-size: 14px; font-weight: 600; flex: 1; }
+  .topbar-sub { color: #94A3B8; font-size: 11px; }
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+  .topbar-notif {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    display: flex; align-items: center; justify-content: center;
+    color: #CBD5E1; font-size: 16px; cursor: pointer;
+    position: relative;
+  }
+  .notif-dot {
+    width: 7px; height: 7px; background: #EF4444;
+    border-radius: 50%; position: absolute; top: 5px; right: 5px;
+  }
+  .topbar-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 11px; font-weight: 700;
+  }
+
+  /* ─── LAYOUT WITH SIDEBAR ─── */
+  .app-layout { display: flex; min-height: 500px; }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--navy-dark);
+    flex-shrink: 0;
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sidebar-section {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #475569;
+    padding: 10px 10px 4px;
+    margin-top: 6px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    color: #94A3B8;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .nav-item.active {
+    background: rgba(37,99,235,.18);
+    color: #93C5FD;
+  }
+  .nav-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .nav-badge {
+    margin-left: auto;
+    background: #DC2626;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 20px;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  .main { flex: 1; background: var(--bg); overflow: hidden; }
+  .main-inner { padding: 20px; }
+
+  /* ─── PAGE HEADER ─── */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .page-title { font-size: 16px; font-weight: 700; color: var(--text); }
+  .page-subtitle { font-size: 12px; color: var(--text-hint); margin-top: 2px; }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--font);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--text-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--font);
+  }
+
+  /* ─── STAT CARDS ─── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+  .stat-label { font-size: 11px; color: var(--text-hint); font-weight: 500; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .stat-value { font-size: 22px; font-weight: 700; color: var(--text); line-height: 1; }
+  .stat-sub { font-size: 11px; color: var(--text-hint); margin-top: 4px; }
+  .stat-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-left: auto;
+  }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-red { background: var(--red-light); color: var(--red); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .badge-blue { background: var(--blue-light); color: var(--blue); }
+
+  /* ─── CHART PLACEHOLDER ─── */
+  .chart-row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 18px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .card-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .card-hint { font-size: 11px; color: var(--text-hint); }
+
+  .chart-fake {
+    height: 140px;
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--border);
+    display: flex; align-items: flex-end; gap: 6px; padding: 12px 16px;
+  }
+  .bar { border-radius: 3px 3px 0 0; flex: 1; }
+
+  .donut-fake {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(#16A34A 0% 52%, #D97706 52% 75%, #DC2626 75% 100%);
+    margin: 0 auto 12px;
+    position: relative;
+  }
+  .donut-hole {
+    width: 58px; height: 58px;
+    background: var(--surface);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--text);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-soft); margin-bottom: 5px; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ─── TABLE ─── */
+  .table-wrap { overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  thead th {
+    background: var(--gray-50);
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-hint);
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--gray-100);
+    color: var(--text-soft);
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  /* ─── FORM ─── */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-label { font-size: 12px; font-weight: 600; color: var(--text-soft); }
+  .form-input {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 11px;
+    font-size: 13px;
+    color: var(--text-hint);
+    background: var(--surface);
+    font-family: var(--font);
+  }
+  .form-input.filled { color: var(--text); background: var(--gray-50); }
+  .form-select { appearance: none; padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+  textarea.form-input { resize: none; height: 72px; }
+
+  /* ─── NOTIFICATION STRIP ─── */
+  .notif-strip {
+    background: #FEF2F2;
+    border: 1px solid #FCA5A5;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .notif-icon { color: #DC2626; font-size: 16px; flex-shrink: 0; }
+  .notif-text { font-size: 12px; color: #991B1B; font-weight: 500; }
+
+  /* ─── LOGIN PAGE ─── */
+  .login-screen {
+    min-height: 480px;
+    background: linear-gradient(135deg, var(--navy-dark) 0%, #1e3a5f 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+  .login-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    width: 340px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+  .login-logo {
+    width: 44px; height: 44px;
+    background: var(--navy);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 20px;
+  }
+  .login-title { font-size: 17px; font-weight: 700; text-align: center; margin-bottom: 4px; }
+  .login-sub { font-size: 12px; color: var(--text-hint); text-align: center; margin-bottom: 24px; }
+  .login-input-wrap {
+    position: relative; margin-bottom: 12px;
+  }
+  .login-input-wrap svg {
+    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    width: 15px; height: 15px; color: var(--text-hint);
+  }
+  .login-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 11px 9px 34px;
+    font-size: 13px;
+    color: var(--text-hint);
+    background: var(--gray-50);
+    font-family: var(--font);
+  }
+  .login-btn {
+    width: 100%;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+    font-family: var(--font);
+    letter-spacing: .02em;
+  }
+  .login-forgot { font-size: 12px; color: var(--blue); text-align: center; margin-top: 12px; cursor: pointer; }
+
+  /* ─── DIVIDER ─── */
+  .section-divider {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    padding: 20px 0 6px;
+    letter-spacing: .01em;
+  }
+  .section-divider span { font-size: 13px; font-weight: 400; color: var(--text-hint); display: block; margin-top: 2px; }
+
+  /* MAP PLACEHOLDER */
+  .map-fake {
+    height: 160px;
+    background: linear-gradient(160deg, #e8f4f0 0%, #d4ece5 50%, #c8e5dd 100%);
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 6px;
+  }
+  .map-label { font-size: 11px; color: var(--gray-500); font-weight: 500; }
+
+  /* MAP DOTS */
+  .map-dots { position: relative; width: 200px; height: 80px; }
+  .mdot {
+    position: absolute;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700; color: #fff;
+  }
+
+  /* Progress bar */
+  .prog-bar { background: var(--gray-100); border-radius: 20px; height: 6px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 20px; }
+
+  /* Page index nav */
+  .page-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy-dark);
+    padding: 12px 20px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+    border-bottom: 2px solid rgba(255,255,255,.06);
+  }
+  .pnav-item {
+    font-size: 11px; font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    color: #94A3B8;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,.1);
+    text-decoration: none;
+    transition: all .15s;
+  }
+  .pnav-item:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+  /* breadcrumb */
+  .breadcrumb { font-size: 11px; color: var(--text-hint); margin-bottom: 14px; }
+  .breadcrumb span { color: var(--blue); }
+
+  /* alert */
+  .alert-info {
+    background: var(--blue-light);
+    border: 1px solid var(--blue-mid);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #1D4ED8;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  @media print {
+    .page-nav { display: none; }
+    .page-wrap { margin: 0; }
+    .screen { page-break-after: always; box-shadow: none; }
+  }
+
+  /* ─── PROTOTYPE MODE: hanya satu halaman tampil ─── */
+  .page-wrap { display: none; }
+  .page-wrap.active-page { display: block; animation: fadeIn .25s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:translateY(0);} }
+
+  .nav-item { cursor: pointer; }
+  .nav-item:hover:not(.active) { background: rgba(255,255,255,.06); color:#e2e8f0; }
+
+  .pnav-item.pnav-active { background: var(--blue); color:#fff; border-color: var(--blue); }
+
+  /* ─── TOAST ─── */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--navy-dark);
+    color: #fff;
+    padding: 11px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="page-nav">
+  <span style="font-size:12px;font-weight:700;color:#fff;margin-right:8px;padding:5px 0">SIPANDA Wireframes</span>
+  <a class="pnav-item" href="#login" onclick="goToPage('login');return false;">1. Login</a>
+  <a class="pnav-item" href="#dashboard" onclick="goToPage('dashboard');return false;">2. Dashboard</a>
+  <a class="pnav-item" href="#input" onclick="goToPage('input');return false;">3. Input Produksi</a>
+  <a class="pnav-item" href="#monitoring" onclick="goToPage('monitoring');return false;">4. Monitoring Stok</a>
+  <a class="pnav-item" href="#user" onclick="goToPage('user');return false;">5. Manajemen User</a>
+  <a class="pnav-item" href="#laporan" onclick="goToPage('laporan');return false;">6. Laporan & Export</a>
+</nav>
+
+<div style="padding: 24px 32px;">
+
+<!-- ══════════════════════════════════
+  PAGE 1 – LOGIN
+══════════════════════════════════ -->
+<div id="login" class="page-wrap active-page">
+  <div class="page-label">Halaman 1 — Login</div>
+  <div class="screen">
+    <!-- topbar -->
+    <div class="topbar">
+      <div class="topbar-logo">🌾</div>
+      <div>
+        <div class="topbar-title">SIPANDA</div>
+      </div>
+      <div style="margin-left:auto;color:#475569;font-size:11px">Sistem Informasi Pangan Daerah · Kab. Bogor</div>
+    </div>
+    <!-- login body -->
+    <div class="login-screen">
+      <div class="login-card">
+        <div class="login-logo">🌾</div>
+        <div class="login-title">Masuk ke SIPANDA</div>
+        <div class="login-sub">Dinas Ketahanan Pangan Kabupaten Bogor</div>
+        <div class="login-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <input class="login-input" id="loginEmail" type="text" placeholder="Email dinas...">
+        </div>
+        <div class="login-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input class="login-input" id="loginPassword" type="password" placeholder="Password">
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+          <div style="width:14px;height:14px;border:1.5px solid var(--border);border-radius:3px"></div>
+          <span style="font-size:12px;color:var(--text-soft)">Ingat saya</span>
+          <span style="margin-left:auto;font-size:12px;color:var(--blue);cursor:pointer">Lupa password?</span>
+        </div>
+        <button class="login-btn" onclick="handleLogin()">Masuk →</button>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);text-align:center">
+          <div style="font-size:11px;color:var(--text-hint)">Hak akses: Admin · Petugas · Pimpinan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  PAGE 2 – DASHBOARD
+══════════════════════════════════ -->
+<div id="dashboard" class="page-wrap">
+  <div class="page-label">Halaman 2 — Dashboard Utama</div>
+  <div class="screen">
+    <div class="topbar">
+      <div class="topbar-logo">🌾</div>
+      <div class="topbar-title">SIPANDA <span class="topbar-sub">· Dinas Ketahanan Pangan Kab. Bogor</span></div>
+      <div class="topbar-right">
+        <div class="topbar-notif">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <div class="notif-dot"></div>
+        </div>
+        <div class="topbar-avatar">AH</div>
+        <div style="color:#CBD5E1;font-size:12px">Ahmad Haydar <span style="color:#475569">· Admin</span></div>
+      </div>
+    </div>
+    <div class="app-layout">
+      <!-- sidebar -->
+      <div class="sidebar">
+        <div class="sidebar-section">Menu Utama</div>
+        <div class="nav-item active" onclick="goToPage('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </div>
+        <div class="nav-item" onclick="goToPage('input')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Input Produksi
+        </div>
+        <div class="nav-item" onclick="goToPage('monitoring')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Monitoring Stok
+          <div class="nav-badge">3</div>
+        </div>
+        <div class="sidebar-section">Laporan</div>
+        <div class="nav-item" onclick="goToPage('laporan')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Laporan & Export
+        </div>
+        <div class="sidebar-section">Admin</div>
+        <div class="nav-item" onclick="goToPage('user')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Manajemen User
+        </div>
+        <div class="nav-item" style="margin-top:auto" onclick="handleLogout()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Keluar
+        </div>
+      </div>
+      <!-- main -->
+      <div class="main">
+        <div class="main-inner">
+          <div class="notif-strip">
+            <svg class="notif-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div class="notif-text">⚠ 3 wilayah dalam kondisi stok <strong>KRITIS</strong> — Cibinong, Bojonggede, Depok Barat. Segera tindak lanjut.</div>
+          </div>
+          <div class="page-header">
+            <div>
+              <div class="page-title">Dashboard Monitoring Pangan</div>
+              <div class="page-subtitle">Update terakhir: hari ini 08.34 WIB · Periode: Mei 2026</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn-outline" onclick="showToast('Fitur filter periode (tampilan dummy)')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Filter Periode
+              </button>
+              <button class="btn-primary" onclick="showToast('Laporan sedang diunduh... (dummy)')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export Laporan
+              </button>
+            </div>
+          </div>
+
+          <!-- stat cards -->
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Total Wilayah Dipantau
+              </div>
+              <div class="stat-value">40</div>
+              <div class="stat-sub">Kecamatan Kab. Bogor</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Stok Aman
+                <span class="stat-badge badge-green">52%</span>
+              </div>
+              <div class="stat-value" style="color:var(--green)">21</div>
+              <div class="stat-sub">Wilayah dalam kondisi aman</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Stok Waspada
+                <span class="stat-badge badge-amber">20%</span>
+              </div>
+              <div class="stat-value" style="color:var(--amber)">8</div>
+              <div class="stat-sub">Perlu perhatian segera</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                Stok Kritis
+                <span class="stat-badge badge-red">28%</span>
+              </div>
+              <div class="stat-value" style="color:var(--red)">11</div>
+              <div class="stat-sub">Butuh tindakan segera</div>
+            </div>
+          </div>
+
+          <!-- chart row -->
+          <div class="chart-row">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Tren Produksi Pangan — Kab. Bogor</div>
+                <select style="font-size:11px;padding:4px 8px;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-soft);background:var(--surface)">
+                  <option>6 Bulan Terakhir</option>
+                </select>
+              </div>
+              <div class="chart-fake">
+                <div class="bar" style="height:60%;background:#BFDBFE"></div>
+                <div class="bar" style="height:75%;background:#BFDBFE"></div>
+                <div class="bar" style="height:55%;background:#BFDBFE"></div>
+                <div class="bar" style="height:85%;background:#BFDBFE"></div>
+                <div class="bar" style="height:70%;background:#93C5FD"></div>
+                <div class="bar" style="height:90%;background:#2563EB"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:6px 16px 0;font-size:10px;color:var(--text-hint)">
+                <span>Des 25</span><span>Jan 26</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Status Stok</div>
+                <div class="card-hint">Mei 2026</div>
+              </div>
+              <div class="donut-fake"><div class="donut-hole">40</div></div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Aman – 21 wilayah (52%)</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div>Waspada – 8 wilayah (20%)</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Kritis – 11 wilayah (28%)</div>
+            </div>
+          </div>
+
+          <!-- table -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Data Stok per Wilayah — Terbaru</div>
+              <button class="btn-outline" style="font-size:11px;padding:5px 10px" onclick="goToPage('monitoring')">Lihat Semua →</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th>Wilayah</th><th>Komoditas Utama</th><th>Stok (ton)</th><th>Threshold</th><th>Progress</th><th>Status</th>
+                </tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong style="color:var(--text)">Cibinong</strong></td>
+                    <td>Beras, Jagung</td>
+                    <td style="font-family:var(--mono);font-size:12px">124.5</td>
+                    <td style="font-family:var(--mono);font-size:12px;color:var(--text-hint)">400</td>
+                    <td style="width:100px"><div class="prog-bar"><div class="prog-fill" style="width:31%;background:var(--red)"></div></div></td>
+                    <td><span class="status-pill badge-red"><span class="status-dot" style="background:var(--red)"></span>Kritis</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--text)">Cileungsi</strong></td>
+                    <td>Beras, Kedelai</td>
+                    <td style="font-family:var(--mono);font-size:12px">312.8</td>
+                    <td style="font-family:var(--mono);font-size:12px;color:var(--text-hint)">400</td>
+                    <td style="width:100px"><div class="prog-bar"><div class="prog-fill" style="width:78%;background:var(--green)"></div></div></td>
+                    <td><span class="status-pill badge-green"><span class="status-dot" style="background:var(--green)"></span>Aman</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--text)">Bojonggede</strong></td>
+                    <td>Beras</td>
+                    <td style="font-family:var(--mono);font-size:12px">187.2</td>
+                    <td style="font-family:var(--mono);font-size:12px;color:var(--text-hint)">350</td>
+                    <td style="width:100px"><div class="prog-bar"><div class="prog-fill" style="width:53%;background:var(--amber)"></div></div></td>
+                    <td><span class="status-pill badge-amber"><span class="status-dot" style="background:var(--amber)"></span>Waspada</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--text)">Gunung Putri</strong></td>
+                    <td>Sayuran, Beras</td>
+                    <td style="font-family:var(--mono);font-size:12px">445.0</td>
+                    <td style="font-family:var(--mono);font-size:12px;color:var(--text-hint)">400</td>
+                    <td style="width:100px"><div class="prog-bar"><div class="prog-fill" style="width:100%;background:var(--green)"></div></div></td>
+                    <td><span class="status-pill badge-green"><span class="status-dot" style="background:var(--green)"></span>Aman</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  PAGE 3 – INPUT PRODUKSI
+══════════════════════════════════ -->
+<div id="input" class="page-wrap">
+  <div class="page-label">Halaman 3 — Input Produksi Pangan</div>
+  <div class="screen">
+    <div class="topbar">
+      <div class="topbar-logo">🌾</div>
+      <div class="topbar-title">SIPANDA <span class="topbar-sub">· Dinas Ketahanan Pangan Kab. Bogor</span></div>
+      <div class="topbar-right">
+        <div class="topbar-notif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></div>
+        <div class="topbar-avatar">PL</div>
+        <div style="color:#CBD5E1;font-size:12px">Petugas Lapangan <span style="color:#475569">· Cibinong</span></div>
+      </div>
+    </div>
+    <div class="app-layout">
+      <div class="sidebar">
+        <div class="sidebar-section">Menu</div>
+        <div class="nav-item" onclick="goToPage('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</div>
+        <div class="nav-item active" onclick="goToPage('input')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Input Produksi</div>
+        <div class="nav-item" onclick="goToPage('monitoring')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Monitoring Stok</div>
+      </div>
+      <div class="main">
+        <div class="main-inner">
+          <div class="breadcrumb">Dashboard › <span>Input Produksi Pangan</span></div>
+          <div class="alert-info">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Data yang diinput akan tersimpan secara real-time dan memperbarui status stok wilayah Anda.
+          </div>
+          <div class="page-header">
+            <div>
+              <div class="page-title">Input Data Produksi Pangan</div>
+              <div class="page-subtitle">Wilayah: Kecamatan Cibinong · Mei 2026</div>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-header"><div class="card-title">Form Pencatatan Produksi</div></div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Kecamatan / Wilayah</label>
+                <input class="form-input form-select filled" value="Kecamatan Cibinong" readonly>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tanggal Produksi</label>
+                <input class="form-input filled" value="17 Mei 2026" readonly>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Jenis Komoditas</label>
+                <select class="form-input form-select" id="fKomoditas">
+                  <option>-- Pilih Komoditas --</option>
+                  <option>Beras</option>
+                  <option>Jagung</option>
+                  <option>Kedelai</option>
+                  <option>Sayuran</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Jumlah Produksi</label>
+                <div style="display:flex;gap:8px">
+                  <input class="form-input" id="fJumlah" placeholder="0.00" style="flex:1">
+                  <select class="form-input form-select" id="fSatuan" style="width:80px">
+                    <option>Ton</option>
+                    <option>Kg</option>
+                    <option>Kwintal</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sumber Data</label>
+                <select class="form-input form-select" id="fSumber">
+                  <option>-- Pilih Sumber --</option>
+                  <option>Survei Lapangan</option>
+                  <option>Laporan Petani</option>
+                  <option>Data BPS</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Petugas Input</label>
+                <input class="form-input filled" value="Petugas Lapangan — Cibinong" readonly>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Catatan Tambahan (opsional)</label>
+                <textarea class="form-input" id="fCatatan" placeholder="Tuliskan catatan atau keterangan tambahan..."></textarea>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)">
+              <button class="btn-outline" type="button" onclick="resetInputForm()">Reset Form</button>
+              <button class="btn-primary" type="button" onclick="simpanDataProduksi()">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Simpan Data
+              </button>
+            </div>
+          </div>
+          <!-- riwayat -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Riwayat Input — Wilayah Cibinong</div>
+              <button class="btn-outline" style="font-size:11px;padding:5px 10px" onclick="showToast('Fitur filter riwayat (tampilan dummy)')">Filter</button>
+            </div>
+            <table>
+              <thead><tr><th>Tanggal</th><th>Komoditas</th><th>Jumlah</th><th>Sumber</th><th>Status</th></tr></thead>
+              <tbody id="riwayatBody">
+                <tr><td>16 Mei 2026</td><td>Beras</td><td style="font-family:var(--mono)">12.5 ton</td><td>Survei Lapangan</td><td><span class="status-pill badge-green">✓ Terverifikasi</span></td></tr>
+                <tr><td>14 Mei 2026</td><td>Jagung</td><td style="font-family:var(--mono)">8.2 ton</td><td>Laporan Petani</td><td><span class="status-pill badge-green">✓ Terverifikasi</span></td></tr>
+                <tr><td>10 Mei 2026</td><td>Kedelai</td><td style="font-family:var(--mono)">3.7 ton</td><td>Survei Lapangan</td><td><span class="status-pill badge-amber">⏳ Menunggu</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  PAGE 4 – MONITORING STOK
+══════════════════════════════════ -->
+<div id="monitoring" class="page-wrap">
+  <div class="page-label">Halaman 4 — Monitoring Stok Pangan</div>
+  <div class="screen">
+    <div class="topbar">
+      <div class="topbar-logo">🌾</div>
+      <div class="topbar-title">SIPANDA <span class="topbar-sub">· Dinas Ketahanan Pangan Kab. Bogor</span></div>
+      <div class="topbar-right">
+        <div class="topbar-notif"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot"></div></div>
+        <div class="topbar-avatar">AH</div>
+        <div style="color:#CBD5E1;font-size:12px">Ahmad Haydar <span style="color:#475569">· Admin</span></div>
+      </div>
+    </div>
+    <div class="app-layout">
+      <div class="sidebar">
+        <div class="sidebar-section">Menu Utama</div>
+        <div class="nav-item" onclick="goToPage('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</div>
+        <div class="nav-item" onclick="goToPage('input')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Input Produksi</div>
+        <div class="nav-item active" onclick="goToPage('monitoring')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Monitoring Stok <div class="nav-badge">3</div></div>
+        <div class="sidebar-section">Laporan</div>
+        <div class="nav-item" onclick="goToPage('laporan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Laporan & Export</div>
+        <div class="sidebar-section">Admin</div>
+        <div class="nav-item" onclick="goToPage('user')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Manajemen User</div>
+      </div>
+      <div class="main">
+        <div class="main-inner">
+          <div class="notif-strip">
+            <svg class="notif-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div class="notif-text">Notifikasi otomatis: Cibinong, Bojonggede, Jonggol — stok beras di bawah batas minimum!</div>
+          </div>
+          <div class="page-header">
+            <div>
+              <div class="page-title">Monitoring Stok Pangan</div>
+              <div class="page-subtitle">Real-time · Semua Kecamatan Kab. Bogor</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <select style="font-size:12px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text)">
+                <option>Semua Wilayah</option>
+              </select>
+              <select style="font-size:12px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text)">
+                <option>Semua Komoditas</option>
+              </select>
+              <select style="font-size:12px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text)">
+                <option>Semua Status</option>
+              </select>
+            </div>
+          </div>
+          <!-- stat mini -->
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
+            <div class="stat-card" style="border-left:3px solid var(--green)">
+              <div class="stat-label">Stok Aman</div>
+              <div class="stat-value" style="font-size:18px;color:var(--green)">21 wilayah</div>
+            </div>
+            <div class="stat-card" style="border-left:3px solid var(--amber)">
+              <div class="stat-label">Stok Waspada</div>
+              <div class="stat-value" style="font-size:18px;color:var(--amber)">8 wilayah</div>
+            </div>
+            <div class="stat-card" style="border-left:3px solid var(--red)">
+              <div class="stat-label">Stok Kritis</div>
+              <div class="stat-value" style="font-size:18px;color:var(--red)">11 wilayah</div>
+            </div>
+          </div>
+          <div class="card">
+            <table>
+              <thead><tr><th>Kecamatan</th><th>Komoditas</th><th>Stok Tersedia</th><th>Threshold Min.</th><th>% Stok</th><th>Update Terakhir</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr style="background:#FEF2F2">
+                  <td><strong style="color:var(--text)">Cibinong</strong></td><td>Beras</td>
+                  <td style="font-family:var(--mono);color:var(--red);font-weight:600">124.5 ton</td>
+                  <td style="font-family:var(--mono);color:var(--text-hint)">400 ton</td>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div class="prog-bar" style="width:80px"><div class="prog-fill" style="width:31%;background:var(--red)"></div></div><span style="font-size:11px;color:var(--red)">31%</span></div></td>
+                  <td style="font-size:11px;color:var(--text-hint)">1 jam lalu</td>
+                  <td><span class="status-pill badge-red"><span class="status-dot" style="background:var(--red)"></span>Kritis</span></td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text)">Cileungsi</strong></td><td>Beras</td>
+                  <td style="font-family:var(--mono)">312.8 ton</td>
+                  <td style="font-family:var(--mono);color:var(--text-hint)">400 ton</td>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div class="prog-bar" style="width:80px"><div class="prog-fill" style="width:78%;background:var(--green)"></div></div><span style="font-size:11px;color:var(--green)">78%</span></div></td>
+                  <td style="font-size:11px;color:var(--text-hint)">3 jam lalu</td>
+                  <td><span class="status-pill badge-green"><span class="status-dot" style="background:var(--green)"></span>Aman</span></td>
+                </tr>
+                <tr style="background:#FFFBEB">
+                  <td><strong style="color:var(--text)">Bojonggede</strong></td><td>Beras</td>
+                  <td style="font-family:var(--mono);color:var(--amber);font-weight:600">187.2 ton</td>
+                  <td style="font-family:var(--mono);color:var(--text-hint)">350 ton</td>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div class="prog-bar" style="width:80px"><div class="prog-fill" style="width:53%;background:var(--amber)"></div></div><span style="font-size:11px;color:var(--amber)">53%</span></div></td>
+                  <td style="font-size:11px;color:var(--text-hint)">30 mnt lalu</td>
+                  <td><span class="status-pill badge-amber"><span class="status-dot" style="background:var(--amber)"></span>Waspada</span></td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text)">Gunung Putri</strong></td><td>Sayuran</td>
+                  <td style="font-family:var(--mono)">445.0 ton</td>
+                  <td style="font-family:var(--mono);color:var(--text-hint)">400 ton</td>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div class="prog-bar" style="width:80px"><div class="prog-fill" style="width:100%;background:var(--green)"></div></div><span style="font-size:11px;color:var(--green)">111%</span></div></td>
+                  <td style="font-size:11px;color:var(--text-hint)">2 jam lalu</td>
+                  <td><span class="status-pill badge-green"><span class="status-dot" style="background:var(--green)"></span>Aman</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  PAGE 5 – MANAJEMEN USER
+══════════════════════════════════ -->
+<div id="user" class="page-wrap">
+  <div class="page-label">Halaman 5 — Manajemen User</div>
+  <div class="screen">
+    <div class="topbar">
+      <div class="topbar-logo">🌾</div>
+      <div class="topbar-title">SIPANDA <span class="topbar-sub">· Manajemen User</span></div>
+      <div class="topbar-right"><div class="topbar-avatar">AH</div><div style="color:#CBD5E1;font-size:12px">Ahmad Haydar · Admin</div></div>
+    </div>
+    <div class="app-layout">
+      <div class="sidebar">
+        <div class="sidebar-section">Menu Utama</div>
+        <div class="nav-item" onclick="goToPage('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</div>
+        <div class="nav-item" onclick="goToPage('monitoring')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Monitoring Stok</div>
+        <div class="sidebar-section">Admin</div>
+        <div class="nav-item active" onclick="goToPage('user')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Manajemen User</div>
+      </div>
+      <div class="main">
+        <div class="main-inner">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Manajemen Pengguna</div>
+              <div class="page-subtitle">Kelola akun dan hak akses pengguna sistem</div>
+            </div>
+            <button class="btn-primary" onclick="showToast('Fitur tambah user (tampilan dummy)')">+ Tambah User</button>
+          </div>
+          <!-- filter bar -->
+          <div style="display:flex;gap:8px;margin-bottom:14px">
+            <input class="form-input" id="userSearch" oninput="filterUsers()" placeholder="🔍  Cari nama atau email..." style="width:220px;font-size:12px;padding:7px 11px">
+            <select style="font-size:12px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface)"><option>Semua Role</option><option>Admin</option><option>Petugas</option><option>Pimpinan</option></select>
+            <select style="font-size:12px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface)"><option>Semua Status</option><option>Aktif</option><option>Non-aktif</option></select>
+          </div>
+          <div class="card">
+            <table>
+              <thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Wilayah</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="userTableBody">
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:#DBEAFE;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#1D4ED8">AH</div><strong style="color:var(--text)">Ahmad Haydar</strong></div></td>
+                  <td style="font-family:var(--mono);font-size:11px">ahmad.haydar@dinas.go.id</td>
+                  <td><span class="status-pill badge-blue">Admin</span></td>
+                  <td style="color:var(--text-hint)">Semua wilayah</td>
+                  <td><span class="status-pill badge-green"><span class="status-dot" style="background:var(--green)"></span>Aktif</span></td>
+                  <td><div style="display:flex;gap:6px"><button class="btn-outline" style="padding:4px 10px;font-size:11px" onclick="showToast('Fitur edit user (tampilan dummy)')">Edit</button></div></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:#D1FAE5;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#065F46">BS</div><strong style="color:var(--text)">Budi Santoso</strong></div></td>
+                  <td style="font-family:var(--mono);font-size:11px">budi.s@dinas.go.id</td>
+                  <td><span class="status-pill" style="background:#F0FDF4;color:#15803D">Petugas</span></td>
+                  <td>Cibinong</td>
+                  <td><span class="status-pill badge-green"><span class="status-dot" style="background:var(--green)"></span>Aktif</span></td>
+                  <td><div style="display:flex;gap:6px"><button class="btn-outline" style="padding:4px 10px;font-size:11px" onclick="showToast('Fitur edit user (tampilan dummy)')">Edit</button><button class="btn-outline" style="padding:4px 10px;font-size:11px;color:var(--red);border-color:#FCA5A5" onclick="toggleUserStatus(this)">Nonaktif</button></div></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:#FEF3C7;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#92400E">RW</div><strong style="color:var(--text)">Rini Wulandari</strong></div></td>
+                  <td style="font-family:var(--mono);font-size:11px">rini.w@pemkab.go.id</td>
+                  <td><span class="status-pill badge-amber">Pimpinan</span></td>
+                  <td style="color:var(--text-hint)">Semua wilayah</td>
+                  <td><span class="status-pill badge-green"><span class="status-dot" style="background:var(--green)"></span>Aktif</span></td>
+                  <td><div style="display:flex;gap:6px"><button class="btn-outline" style="padding:4px 10px;font-size:11px" onclick="showToast('Fitur edit user (tampilan dummy)')">Edit</button></div></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:#F3F4F6;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#6B7280">DK</div><span style="color:var(--text-hint)">Dian Kusuma</span></div></td>
+                  <td style="font-family:var(--mono);font-size:11px;color:var(--text-hint)">dian.k@dinas.go.id</td>
+                  <td><span class="status-pill" style="background:#F0FDF4;color:#15803D">Petugas</span></td>
+                  <td style="color:var(--text-hint)">Cileungsi</td>
+                  <td><span class="status-pill" style="background:#F3F4F6;color:#6B7280">Non-aktif</span></td>
+                  <td><div style="display:flex;gap:6px"><button class="btn-outline" style="padding:4px 10px;font-size:11px" onclick="toggleUserStatus(this)">Aktifkan</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+  PAGE 6 – LAPORAN & EXPORT
+══════════════════════════════════ -->
+<div id="laporan" class="page-wrap">
+  <div class="page-label">Halaman 6 — Laporan & Export</div>
+  <div class="screen">
+    <div class="topbar">
+      <div class="topbar-logo">🌾</div>
+      <div class="topbar-title">SIPANDA <span class="topbar-sub">· Laporan & Export</span></div>
+      <div class="topbar-right"><div class="topbar-avatar">AH</div><div style="color:#CBD5E1;font-size:12px">Ahmad Haydar · Admin</div></div>
+    </div>
+    <div class="app-layout">
+      <div class="sidebar">
+        <div class="sidebar-section">Menu Utama</div>
+        <div class="nav-item" onclick="goToPage('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard</div>
+        <div class="nav-item" onclick="goToPage('monitoring')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Monitoring Stok</div>
+        <div class="sidebar-section">Laporan</div>
+        <div class="nav-item active" onclick="goToPage('laporan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Laporan & Export</div>
+      </div>
+      <div class="main">
+        <div class="main-inner">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Laporan & Export Data</div>
+              <div class="page-subtitle">Generate dan unduh laporan kondisi pangan</div>
+            </div>
+          </div>
+
+          <!-- filter card -->
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-header"><div class="card-title">Parameter Laporan</div></div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Jenis Laporan</label>
+                <select class="form-input form-select">
+                  <option>Laporan Stok Pangan</option>
+                  <option>Laporan Produksi</option>
+                  <option>Laporan Distribusi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Wilayah</label>
+                <select class="form-input form-select">
+                  <option>Semua Kecamatan</option>
+                  <option>Cibinong</option>
+                  <option>Cileungsi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Periode Dari</label>
+                <input class="form-input filled" value="01 Mei 2026" readonly>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Periode Sampai</label>
+                <input class="form-input filled" value="31 Mei 2026" readonly>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Komoditas</label>
+                <select class="form-input form-select"><option>Semua Komoditas</option></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Status Stok</label>
+                <select class="form-input form-select"><option>Semua Status</option></select>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+              <button class="btn-primary" onclick="showToast('Laporan berhasil digenerate (dummy)')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Generate Laporan
+              </button>
+              <button class="btn-outline" onclick="showToast('Mengunduh PDF... (dummy)')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export PDF
+              </button>
+              <button class="btn-outline" onclick="showToast('Mengunduh Excel... (dummy)')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export Excel
+              </button>
+            </div>
+          </div>
+
+          <!-- preview laporan -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Preview Laporan — Stok Pangan Mei 2026</div>
+              <span class="status-pill badge-green" style="font-size:11px">Data terbaru</span>
+            </div>
+            <div style="background:var(--gray-50);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px">
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">
+                <div><div style="font-size:10px;color:var(--text-hint);margin-bottom:2px">Periode</div><div style="font-size:12px;font-weight:600">Mei 2026</div></div>
+                <div><div style="font-size:10px;color:var(--text-hint);margin-bottom:2px">Total Wilayah</div><div style="font-size:12px;font-weight:600">40 Kecamatan</div></div>
+                <div><div style="font-size:10px;color:var(--text-hint);margin-bottom:2px">Dibuat</div><div style="font-size:12px;font-weight:600">17 Mei 2026, 08.34</div></div>
+              </div>
+              <table style="font-size:11px">
+                <thead><tr><th>No</th><th>Kecamatan</th><th>Total Stok</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Cibinong</td><td style="font-family:var(--mono)">124.5 ton</td><td><span class="status-pill badge-red" style="font-size:10px">Kritis</span></td></tr>
+                  <tr><td>2</td><td>Cileungsi</td><td style="font-family:var(--mono)">312.8 ton</td><td><span class="status-pill badge-green" style="font-size:10px">Aman</span></td></tr>
+                  <tr><td>3</td><td>Bojonggede</td><td style="font-family:var(--mono)">187.2 ton</td><td><span class="status-pill badge-amber" style="font-size:10px">Waspada</span></td></tr>
+                  <tr><td>4</td><td>Gunung Putri</td><td style="font-family:var(--mono)">445.0 ton</td><td><span class="status-pill badge-green" style="font-size:10px">Aman</span></td></tr>
+                  <tr><td colspan="4" style="text-align:center;color:var(--text-hint);padding:8px">... 36 kecamatan lainnya ...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end padding wrap -->
+
+<div id="toast"></div>
+
+<script>
+  // ───────── TOAST ─────────
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  // ───────── NAVIGASI HALAMAN ─────────
+  function goToPage(id) {
+    document.querySelectorAll('.page-wrap').forEach(el => el.classList.remove('active-page'));
+    const target = document.getElementById(id);
+    if (target) target.classList.add('active-page');
+
+    document.querySelectorAll('.pnav-item').forEach(a => a.classList.remove('pnav-active'));
+    const link = document.querySelector('.pnav-item[href="#' + id + '"]');
+    if (link) link.classList.add('pnav-active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ───────── LOGIN / LOGOUT ─────────
+  function handleLogin() {
+    const email = document.getElementById('loginEmail').value.trim();
+    showToast(email ? ('Login berhasil sebagai ' + email) : 'Login berhasil, selamat datang!');
+    goToPage('dashboard');
+  }
+  function handleLogout() {
+    showToast('Anda telah keluar dari sistem');
+    goToPage('login');
+  }
+
+  // ───────── FORM INPUT PRODUKSI ─────────
+  function resetInputForm() {
+    document.getElementById('fKomoditas').selectedIndex = 0;
+    document.getElementById('fJumlah').value = '';
+    document.getElementById('fSatuan').selectedIndex = 0;
+    document.getElementById('fSumber').selectedIndex = 0;
+    document.getElementById('fCatatan').value = '';
+    showToast('Form dikosongkan kembali');
+  }
+
+  function simpanDataProduksi() {
+    const komoditas = document.getElementById('fKomoditas').value;
+    const jumlah = document.getElementById('fJumlah').value.trim();
+    const satuan = document.getElementById('fSatuan').value;
+    const sumber = document.getElementById('fSumber').value;
+
+    if (komoditas.startsWith('--') || !jumlah) {
+      showToast('Lengkapi komoditas & jumlah produksi dulu ya');
+      return;
+    }
+
+    const tbody = document.getElementById('riwayatBody');
+    const row = document.createElement('tr');
+    row.innerHTML =
+      '<td>Hari ini</td>' +
+      '<td>' + komoditas + '</td>' +
+      '<td style="font-family:var(--mono)">' + jumlah + ' ' + satuan.toLowerCase() + '</td>' +
+      '<td>' + sumber + '</td>' +
+      '<td><span class="status-pill badge-amber">⏳ Menunggu</span></td>';
+    tbody.insertBefore(row, tbody.firstChild);
+
+    showToast('Data produksi berhasil disimpan!');
+    resetInputForm();
+  }
+
+  // ───────── MANAJEMEN USER ─────────
+  function filterUsers() {
+    const q = document.getElementById('userSearch').value.toLowerCase();
+    document.querySelectorAll('#userTableBody tr').forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+
+  function toggleUserStatus(btn) {
+    const row = btn.closest('tr');
+    const statusCell = row.children[4];
+    const isActive = btn.textContent.trim() === 'Nonaktif';
+    if (isActive) {
+      statusCell.innerHTML = '<span class="status-pill" style="background:#F3F4F6;color:#6B7280">Non-aktif</span>';
+      btn.textContent = 'Aktifkan';
+      btn.style.color = '';
+      btn.style.borderColor = '';
+      showToast('Status pengguna dinonaktifkan');
+    } else {
+      statusCell.innerHTML = '<span class="status-pill badge-green"><span class="status-dot" style="background:var(--green)"></span>Aktif</span>';
+      btn.textContent = 'Nonaktif';
+      btn.style.color = 'var(--red)';
+      btn.style.borderColor = '#FCA5A5';
+      showToast('Status pengguna diaktifkan');
+    }
+  }
+
+  // ───────── INIT ─────────
+  document.addEventListener('DOMContentLoaded', () => {
+    goToPage('login');
+  });
+</script>
+</body>
+</html>
